@@ -1,5 +1,5 @@
 
-##### This page contains the weekly progress report for my GSoC-2017 project on List-Extractor
+##### This page contains the weekly progress reports for my GSoC-2017 project on List-Extractor
 
 ## Abstract:
 
@@ -9,11 +9,12 @@ This project aims to augment upon the already existing list-extractor project, w
 
 #### Community Bonding:
 
+
 #####8th- 16th May:
 Going over the existing code again to grasp the finer details of the existing extractor to understand the complete working.
 
-#####17th - Current:
-Currently exploring the possible new domains that can be added to the list-extractor. Also looking at the JSONpedia library and the existing usage of the Live service in order to use the library programmatically instead of using the live service.
+#####17th - 24th May:
+Currently exploring the possible new domains that can be added to the list-extractor. 
 
 Potential Domains to be added(tentative):
 
@@ -22,8 +23,20 @@ Potential Domains to be added(tentative):
 * Educational Institutes
 * Written Work(Magazines, Newspapers  etc.)
 
+#####24th - 27th May:
+Analysed the usage of JSONpedia Live service in the existing code in order to use the library programmatically instead of using the live service. Wrote a sample Java code that uses the JSONpedia library and emulates the result of the existing extractor code. Full integration to be done in later weeks.
+
+#### Coding Period:
+
+
+#####Week 1 (30th May - Present):
+
+As discussed with mentors, I'm currently looking at ways to make the list-extractor more scalable. I'll also  look for potential problems in the existing code and improve it wherever required.
+
+
 ## Mentors:
 * Marco Fossati
+* Emanuele Storti
 
 
 
