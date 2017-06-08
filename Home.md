@@ -7,6 +7,8 @@ The inception of this project was in Google Summer of Code 2016, and the it's de
 
 The progress report of my contributions can be found [here](https://github.com/dbpedia/list-extractor/wiki/GSoC-2017:-Krishanu-Konar-progress).
 
+The related blog posts to my project can be found [here](http://techyrazzi.blogspot.in//search/label/GSoC)
+
 ## How to run the tool
 
 `python listExtractor.py [collect_mode] [source] [language]`
@@ -15,9 +17,9 @@ The progress report of my contributions can be found [here](https://github.com/d
 
     * use `s` to specify a single resource or `a` for a class of resources in the next parameter.
 
-* `source`: a string representing a class of resources from DBpedia ontology (right now it works for `Writer` and `Actor`), or a single Wikipedia page of an actor/writer.
+* `source`: a string representing a class of resources from DBpedia ontology (right now it works for `Writer`, `Actor` and `MusicalArtist`), or a single Wikipedia page of an actor/writer.
 
-* `language`: `en` or `it`
+* `language`: `en`, `it` or `de`
 
     * a two-letter prefix corresponding to the desired language of Wikipedia pages and SPARQL endpoint to be queried.
 
@@ -29,6 +31,7 @@ The progress report of my contributions can be found [here](https://github.com/d
 If successful, a .ttl file containing RDF statements about the specified source is created inside a subdirectory called `extracted`.
 
 ### Requirements
-* [Python 2.7](https://www.python.org/download/releases/2.7/) and [RDFlib library](http://rdflib.readthedocs.io/en/stable/gettingstarted.html)
+* [Python 2.7](https://www.python.org/download/releases/2.7/) 
+* [RDFlib library](http://rdflib.readthedocs.io/en/stable/gettingstarted.html)
 * Stable internet connection
 
