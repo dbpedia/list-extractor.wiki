@@ -7,6 +7,19 @@ This project aims to augment upon the already existing list-extractor project, w
 
 *The related blog posts to my project can be found **[here](http://techyrazzi.blogspot.in//search/label/GSoC).***
 
+*Have Questions? Post your queries on the **DBpedia support page [here](https://dbpedia.atlassian.net/wiki/questions)**.*
+
+## Architecture
+
+![List-Ext-Architectue](https://drive.google.com/open?id=0BzDWYUiB6LUTXzVoajhMZXE2VVE)
+
+The Extractor has 3 main parts:
+* **Request Handler**: Selects the resource(s) depending on the user's options and makes corresponding *resource requests* to the JSONpedia service for list data.
+
+* **JSONpedia Service**: JSONpedia Service provides the resource's information in a well-structured *JSON* format, which is used by the mapping functions to form appropriate triples from the list data. Currently, **[JSONpedia Live](http://jsonpedia.org/frontend/index.html)** is being used, which is a web-service and is hence susceptible to be overloaded by large volume of requests. An objective in this year's project is to overcome this bottleneck, and using the **[JSONpedia Library](https://bitbucket.org/hardest/jsonpedia)** instead of the Live service. 
+
+* **Mapper**: This is the set of modules which use the JSON recieved from the JSONpedia Service and produce appropriate triples which can be serialized. The first part is *cleaning* the JSON dictionary to extract only meaningful list data. This data is then passed to a *mapping Selector* module, which using the rules present in the *mapping rules*, which are formed in accordance to the [**DBpedia Ontolgy**](http://downloads.dbpedia.org/current/dbpedia_2015-10.owl), selects the mapping functions that are needed to be applied to the elements. The mapping functions then form appropriate triples, which are then serialized into a RDF graph.
+
 ## Progress Record
 
 #### Community Bonding:
@@ -18,7 +31,7 @@ Going over the existing code again to grasp the finer details of the existing ex
 ##### 17th - 24th May:
 Currently exploring the possible new domains that can be added to the list-extractor. 
 
-Potential Domains to be added(tentative):
+Explored a few potential domains containing lists which could be added:
 
 * Musical Artists
 * Musical Bands
@@ -33,24 +46,36 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 
 ##### Week 1 (30th May - 4th Jun):
 
-Made slight tweaks with the existing code. Added a new method to clean some of the junk values that were observed during extraction. Also added a method that stores the statistical results of all the extractions that would take place in a csv for evaluation. Added musical domain to the existing code, which was already part of my GSoC warmup task. As discussed with mentors, I'm currently looking at ways to make the list-extractor more scalable. I'll also  look for potential problems in the existing code and improve it wherever required.
+* Made slight tweaks with the existing code. 
+* Added a new method to clean some of the junk values that were observed during extraction. 
+* Also added a method that stores the statistical results of all the extractions that would take place in a csv for evaluation. 
+* Added `musicalArtist` domain to the existing code, which was already part of my GSoC warmup task. 
+* As discussed with mentors, I'm currently looking at ways to make the list-extractor more scalable. I'll also  look for potential problems in the existing code and improve it wherever required.
 
 ##### Week 2 (5th - 11th Jun):
 
-* [5 Jun]: Added support for German & Spanish languages in all the 3 existing domains(Actor, Writer, MusicalArtist). 
-* [6-7 Jun]: After analysing many articles from different domains, I realised that while there are several domains that have intersecting sections, a generalized template for the same is not possible. So, I have changed my approach a bit.
-* [8-10 Jun]: From now, I'll be focusing on writing the mapping functions that can extract list elements from a given section. Later, domains can be added in the mapping_rules.py inluding the various sections that might exist in the domain articles.
+* **[5 Jun]**: Added support for German language in all the 3 initial domains(Actor, Writer, MusicalArtist). 
+* **[6-7 Jun]**: After analysing many articles from different domains, I realised that while there are several domains that have intersecting sections, a generalized template for the same is not possible. So, I have changed my approach a bit.
+* **[8-9 Jun]**: From now, I'll be focusing on writing the mapping functions that can extract list elements from a given section. Later, domains can be added in the mapping_rules.py inluding the various sections that might exist in the domain articles.
 * Made a Major change in the selection of mapper functions. It is now possible to add multiple mappers to a domain, effectively increasing the number of extracted elements, hence increasing accuracy.
+* **[10 Jun]**: Added support for Spanish language in all the 3 initial domains(Actor, Writer, MusicalArtist). 
 * Another task next week would be discussing an approach with Luca, for potentially coming up with a possible template/mapping rules, to make a more effective and scalable extractor. 
 
+##### Week 3 (12th - 18th Jun):
+* **[12 Jun]**: Added extractor's architecture details to Wiki(should've done a lot earlier). 
+* Looking at different Domains within `Person` in order to generalize extractor to work on this superclass.
+* **[13-14 Jun]**: Adding EducationalInstitution; **TBD**
 
 ## Changes Summary:
 
-* Improved Extraction
-* Evaluation method added
-* MusicalArtist domain added
-* German, Spanish support added
-* Changed select_mapping() to support handling multiple sections
+* Improved Extraction; Changed `select_mapping()` to support handling multiple sections.
+* Evaluation method added.
+* Domains now include:
+    * **Person**: `Writer`, `Actor`, `MusicalArtist`, `Atheletes`, `Polititcians`, `Managers` etc.
+    * **EducationalInstitution**: `University`, `Schools`, `Colleges`, `Library`
+    * **Group**: `Band`
+
+* German, Spanish support added.
 
 ## Mentors:
 * Marco Fossati
