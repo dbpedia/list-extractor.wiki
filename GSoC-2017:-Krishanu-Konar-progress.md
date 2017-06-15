@@ -62,17 +62,28 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 * Another task next week would be discussing an approach with Luca, for potentially coming up with a possible template/mapping rules, to make a more effective and scalable extractor. 
 
 ##### Week 3 (12th - 18th Jun):
-* **[12 Jun]**: Added extractor's architecture details to Wiki(should've done a lot earlier). 
-* Looking at different Domains within `Person` in order to generalize extractor to work on this superclass.
-* **[13-14 Jun]**: Adding EducationalInstitution; **TBD**
+* **[12-13 Jun]**: Adding EducationalInstitution Domain
+* Added extractor's architecture details to Wiki(should've done a lot earlier). 
+* **[14-15 Jun]**: Looking at different Domains within `Person` in order to generalize extractor to work on this superclass.
+    * Added a few more section headers to include other subclasses like `Painter`, `Architects` etc.
+    * Changed various functions in order to support generalized domains(eg. year_mapper, role etc.); Now extracts all the years in which the person has won same award/honors.
+    * Manually going through ~50 wiki-pages for subdomains to find new potential section containing lists : `Architect`, `Astronaut`, `Ambassador`
+    * Work Halted because dbpedia.org was under maintenance [14 Jun]
+    * Added a general Career and Works mappers for the domain; analysed more subdomains: `Athelete`, `BusinessPerson`, `Chef`, `Celebrity`, `Coach`.
+
+
+### Notes on Issues/Improvements required:
+* Honor/Awards too unstructured to be generalised. Improvement needed to increase efficiency/correctness of these triples.
+* Honorary degrees; differentiate them? 
+* `Athelete` achievements are much different from other classes of `Person`; might require a seperate mapping function?
 
 ## Changes Summary:
 
 * Improved Extraction; Changed `select_mapping()` to support handling multiple sections.
 * Evaluation method added.
 * Domains now include:
-    * **Person**: `Writer`, `Actor`, `MusicalArtist`, `Atheletes`, `Polititcians`, `Managers` etc.
-    * **EducationalInstitution**: `University`, `Schools`, `Colleges`, `Library`
+    * **Person**: `Writer`, `Actor`, `MusicalArtist`, `Athelete`, `Polititcian`, `Manager`, `Coach`, `Celebrity` etc.
+    * **EducationalInstitution**: `University`, `School`, `College`, `Library`
     * **Group**: `Band`
 
 * German, Spanish support added.

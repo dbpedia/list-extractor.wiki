@@ -9,6 +9,21 @@ Wikipedia, being the world’s largest encyclopedia, has humongous amount of inf
 
 *The related blog posts to my project can be found **[here](http://techyrazzi.blogspot.in//search/label/GSoC).***
 
+*Have Questions? Post your queries on the **DBpedia support page [here](https://dbpedia.atlassian.net/wiki/questions)**.*
+
+
+## Architecture
+
+[[images/List_Extractor_Architecture.jpg]]
+
+The Extractor has 3 main parts:
+* **Request Handler**: Selects the resource(s) depending on the user's options and makes corresponding *resource requests* to the JSONpedia service for list data.
+
+* **JSONpedia Service**: JSONpedia Service provides the resource's information in a well-structured *JSON* format, which is used by the mapping functions to form appropriate triples from the list data. Currently, **[JSONpedia Live](http://jsonpedia.org/frontend/index.html)** is being used, which is a web-service and is hence susceptible to be overloaded by large volume of requests. An objective in this year's project is to overcome this bottleneck, and using the **[JSONpedia Library](https://bitbucket.org/hardest/jsonpedia)** instead of the Live service. 
+
+* **Mapper**: This is the set of modules which use the JSON recieved from the JSONpedia Service and produce appropriate triples which can be serialized. The first part is *cleaning* the JSON dictionary to extract only meaningful list data. This data is then passed to a *mapping Selector* module, which using the rules present in the *mapping rules*, which are formed in accordance to the [**DBpedia Ontolgy**](http://downloads.dbpedia.org/current/dbpedia_2015-10.owl), selects the mapping functions that are needed to be applied to the elements. The mapping functions then form appropriate triples, which are then serialized into a RDF graph.
+
+
 ## How to run the tool
 
 `python listExtractor.py [collect_mode] [source] [language]`
@@ -19,7 +34,7 @@ Wikipedia, being the world’s largest encyclopedia, has humongous amount of inf
 
 * `source`: a string representing a class of resources from DBpedia ontology (right now it works for `Writer`, `Actor` and `MusicalArtist`), or a single Wikipedia page of an actor/writer.
 
-* `language`: `en`, `it`, `de`, `es`
+* `language`: `en`, `it`, `de`, `es` (for now, available only for selected domains)
 
     * a two-letter prefix corresponding to the desired language of Wikipedia pages and SPARQL endpoint to be queried.
 
