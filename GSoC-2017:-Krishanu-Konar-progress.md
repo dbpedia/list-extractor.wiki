@@ -62,14 +62,17 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 * Another task next week would be discussing an approach with Luca, for potentially coming up with a possible template/mapping rules, to make a more effective and scalable extractor. 
 
 ##### Week 3 (12th - 18th Jun):
-* **[12-13 Jun]**: Adding EducationalInstitution Domain
+* **[12-13 Jun]**: Adding `EducationalInstitution` Domain.
 * Added extractor's architecture details to Wiki(should've done a lot earlier). 
 * **[14-15 Jun]**: Looking at different Domains within `Person` in order to generalize extractor to work on this superclass.
     * Added a few more section headers to include other subclasses like `Painter`, `Architects` etc.
     * Changed various functions in order to support generalized domains(eg. year_mapper, role etc.); Now extracts all the years in which the person has won same award/honors.
-    * Manually going through ~50 wiki-pages for subdomains to find new potential section containing lists : `Architect`, `Astronaut`, `Ambassador`
-    * Work Halted because dbpedia.org was under maintenance [14 Jun]
+    * Manually going through ~50 wiki-pages for subdomains to find new potential section containing lists : `Architect`, `Astronaut`, `Ambassador`.
+    * Work Halted because dbpedia.org was under maintenance [14 Jun].
     * Added a general Career and Works mappers for the domain; analysed more subdomains: `Athelete`, `BusinessPerson`, `Chef`, `Celebrity`, `Coach`.
+* **[16-17 Jun]**: Had a meeting with Luca to discuss ways to merge the mapping_rules for both list & table extractor projects; another meeting scheduled next week after discussing with mentors.
+* Finished writing mapper functions for `EducationalInstitution` domain.
+* Started looking at `PeriodicalLiterature` Domain; added some rules for `Magazines`.
 
 
 ### Notes on Issues/Improvements required:
