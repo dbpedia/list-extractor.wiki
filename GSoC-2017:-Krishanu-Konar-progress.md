@@ -74,6 +74,16 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 * Finished writing mapper functions for `EducationalInstitution` domain.
 * Started looking at `PeriodicalLiterature` Domain; added some rules for `Magazines`.
 
+##### Week 4 (19th - 24th Jun):
+* **[19-20 Jun]**: Started working on Mapper functions for `PeriodicalLiterature`.
+* Re-writing the `year_mapper()` to months (if present) with the dates. Also, try to extract the period of years of the particular element (start date-end date). 
+* **[21 Jun]**: Finished mappers and rules for `PeriodicalLiterature`; tested on `Magazines`, `Newspapers` and `AcademicJournals`.
+* **[22 Jun]**: Merged all progress into master; This is now the most recent stable running version. 
+* *I'll now start working on merging different* `*_mapper()` *functions into a more generalised mapping functions, trying to reduce redundant code and making the whole structure more general. I'll also add my newly created/modified functions with Federica's existing ones and restructure the code wherever required.*
+* Replaced the existing `year_mapper` with the the new mapper in each module; adding the newly written `quote_mapper` resource extractor in the uri extracting process.
+* **[23 Jun]**: Optimised the code a bit
+* Improved the mapper awards a bit to differentiate Honorary Degrees.
+* *As discussed with Luca, I'll now start working on a module that'll create a new settings file and allow the user to select the mapping functions for the domain for the extraction process. This will increase support for unmatched domains.*
 
 ### Notes on Issues/Improvements required:
 * Honor/Awards too unstructured to be generalised. Improvement needed to increase efficiency/correctness of these triples.
@@ -87,7 +97,9 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 * Domains now include:
     * **Person**: `Writer`, `Actor`, `MusicalArtist`, `Athelete`, `Polititcian`, `Manager`, `Coach`, `Celebrity` etc.
     * **EducationalInstitution**: `University`, `School`, `College`, `Library`
+    * **PeriodicalLiterature**: `Magazines`, `Newspapers`, `AcademicJournals`
     * **Group**: `Band`
+
 
 * German, Spanish support added.
 
