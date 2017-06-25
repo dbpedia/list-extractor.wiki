@@ -20,6 +20,12 @@ The Extractor has 3 main parts:
 
 * **Mapper**: This is the set of modules which use the JSON recieved from the JSONpedia Service and produce appropriate triples which can be serialized. The first part is *cleaning* the JSON dictionary to extract only meaningful list data. This data is then passed to a *mapping Selector* module, which using the rules present in the *mapping rules*, which are formed in accordance to the [**DBpedia Ontolgy**](http://downloads.dbpedia.org/current/dbpedia_2015-10.owl), selects the mapping functions that are needed to be applied to the elements. The mapping functions then form appropriate triples, which are then serialized into a RDF graph.
 
+
+## Updated Deliverables
+
+[[images/updated_deliverables.jpg]]
+
+
 ## Progress Record
 
 #### Community Bonding:
