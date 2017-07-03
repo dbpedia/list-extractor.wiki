@@ -91,6 +91,14 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 * Improved the mapper awards a bit to differentiate Honorary Degrees.
 * *As discussed with Luca, I'll now start working on a module that'll create a new settings file and allow the user to select the mapping functions for the domain for the extraction process. This will increase support for unmatched domains.*
 
+##### Eval Week & Week 5 (26th Jun - 7th Jul):
+* **[Eval week]**: Came up with a structure and plan for how to implement the rulesGenerator and its impact on the current code.
+* wrote the skeleton of the rulesGenerator.
+* **[1 Jul-3]**: Coded up the prototype for the rulesGenerator
+* Will now run the generator and analyse how it can be fully integrated into the project.
+* *Read the remarks on my first evaluation, and as suggested, I'll try to improve the proposal to be more specific with timetables and outcomes.*
+
+
 ### Notes on Issues/Improvements required:
 * Honor/Awards too unstructured to be generalised. Improvement needed to increase efficiency/correctness of these triples.
 * Honorary degrees; differentiate them? 
