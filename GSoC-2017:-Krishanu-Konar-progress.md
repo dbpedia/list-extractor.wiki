@@ -27,11 +27,12 @@ The Extractor has 3 main parts:
 
 
 ### Outcomes and Impacts: 
-    * Better extraction for the existing Domains (Writer, Actor).
-    * Adding a lot of different in-built mappers to extract triples from various domains, increasing the coverage of the list-extractor.
-    * Adding custom Rules Generator, which would allow user to add mapping rules and mapper function themselves, making the extractor more scalable.
-    * This would allow users to extract triples from any Wikipedia article, once they configure the mapping rules.
-    * Hence, this list-extractor would be a much more generalized and user-friendly tool, which would create more triples for the DBpedia dataset.
+
+* Better extraction for the existing Domains (Writer, Actor).
+* Adding a lot of different in-built mappers to extract triples from various domains, increasing the coverage of the list-extractor.
+* Adding custom Rules Generator, which would allow user to add mapping rules and mapper function themselves, making the extractor more scalable.
+* This would allow users to extract triples from any Wikipedia article, once they configure the mapping rules.
+* Hence, this list-extractor would be a much more generalized and user-friendly tool, which would create more triples for the DBpedia dataset.
 
 
 ## Progress Record
