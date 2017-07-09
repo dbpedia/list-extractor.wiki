@@ -26,6 +26,14 @@ The Extractor has 3 main parts:
 [[images/updated_deliverables.jpg]]
 
 
+### Outcomes and Impacts: 
+    * Better extraction for the existing Domains (Writer, Actor).
+    * Adding a lot of different in-built mappers to extract triples from various domains, increasing the coverage of the list-extractor.
+    * Adding custom Rules Generator, which would allow user to add mapping rules and mapper function themselves, making the extractor more scalable.
+    * This would allow users to extract triples from any Wikipedia article, once they configure the mapping rules.
+    * Hence, this list-extractor would be a much more generalized and user-friendly tool, which would create more triples for the DBpedia dataset.
+
+
 ## Progress Record
 
 #### Community Bonding:
@@ -94,10 +102,16 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 ##### Eval Week & Week 5 (26th Jun - 7th Jul):
 * **[Eval week]**: Came up with a structure and plan for how to implement the rulesGenerator and its impact on the current code.
 * wrote the skeleton of the rulesGenerator.
-* **[1 Jul-3]**: Coded up the prototype for the rulesGenerator
+* **[1-3 Jul]**: Coded up the prototype for the rulesGenerator
 * Will now run the generator and analyse how it can be fully integrated into the project.
 * *Read the remarks on my first evaluation, and as suggested, I'll try to improve the proposal to be more specific with timetables and outcomes.*
-
+* **[4-5 Jul]**: Added the newly structured Mapping Rules to the list extractor.
+* Extractor can now accept optional commandline argument to select class of mapper functions
+* Both `listExtractor.py` and `rulesGenerator.py` can now work together using/updating the `settings.json` file; both programs update the settings after any changes to the settings.json to remain up-to-date.
+* **[6-7 Jul]**: Started working on custom mapper using rulesGenerator.py
+* Completed the interface for accepting mapper function dictionary.
+* Completed functionalities of `rulesGenerator.py`.
+* *Next week, I'll code up a general mapper function in `mapper.py` that can use the `settings.json` and `custom_mappers.json` files to create a totally user defined list-extractor module!*
 
 ### Notes on Issues/Improvements required:
 * Honor/Awards too unstructured to be generalised. Improvement needed to increase efficiency/correctness of these triples.

@@ -38,6 +38,8 @@ The Extractor has 3 main parts:
 
     * a two-letter prefix corresponding to the desired language of Wikipedia pages and SPARQL endpoint to be queried.
 
+* Users can now create their own `mapping_rules` and `mapper_functions` using `rulesGenerator.py`. It is an interactive console based tool that would create `settings.json` and `custom_mappers.json`, which contains user defined mappings and can be used by list extractor!
+
 ## Examples: 
 
 * `python listExtractor.py a Writer it` 
