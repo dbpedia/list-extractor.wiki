@@ -24,28 +24,56 @@ The Extractor has 3 main parts:
 * **Mapper**: This is the set of modules which use the JSON recieved from the JSONpedia Service and produce appropriate triples which can be serialized. The first part is *cleaning* the JSON dictionary to extract only meaningful list data. This data is then passed to a *mapping Selector* module, which using the rules present in the *mapping rules*, which are formed in accordance to the [**DBpedia Ontolgy**](http://downloads.dbpedia.org/current/dbpedia_2015-10.owl), selects the mapping functions that are needed to be applied to the elements. The mapping functions then form appropriate triples, which are then serialized into a RDF graph.
 
 
-## How to run the tool
+## How to run the tools
 
-`python listExtractor.py [collect_mode] [source] [language]`
+This project contains 2 differnt tools: `List-Extractor` and `Rules-Generator`.
+Use `rulesGenerator.py` first to generate desired rules, and then use `listExtractor.py` to extract triples for wiki resources.
+Alternatively, you can use only `listExtractor.py` and extract with existing default settings.
+
+### List-Extractor:
+
+`python listExtractor.py [collect_mode] [source] [language] [-c class_name]`
 
 * `collect_mode` : `s` or `a`
 
     * use `s` to specify a single resource or `a` for a class of resources in the next parameter.
 
-* `source`: a string representing a class of resources from DBpedia ontology (right now it works for `Writer`, `Actor` and `MusicalArtist`), or a single Wikipedia page of an actor/writer.
+* `source`: a string representing a class of resources from DBpedia ontology (find supported domains below), or a single Wikipedia page of an actor/writer.
 
 * `language`: `en`, `it`, `de`, `es` (for now, available only for selected domains)
 
     * a two-letter prefix corresponding to the desired language of Wikipedia pages and SPARQL endpoint to be queried.
 
-* Users can now create their own `mapping_rules` and `mapper_functions` using `rulesGenerator.py`. It is an interactive console based tool that would create `settings.json` and `custom_mappers.json`, which contains user defined mappings and can be used by list extractor!
-
+* `-c --classname`: a string representing classnames you want to associate your resource with. Applicable only for `collect_mode="s"`. 
 ## Examples: 
 
 * `python listExtractor.py a Writer it` 
-* `python listExtractor.py s William_Gibson en`
+* `python listExtractor.py s William_Gibson en` : Uses the default inbuilt mapper-functions
+* `python listExtractor.py s William_Gibson en -c CUSTOM_WRITER` : Uses the `CUSTOM_WRITER` mapping only to extract list elements.
 
 If successful, a .ttl file containing RDF statements about the specified source is created inside a subdirectory called `extracted`.
+
+### Rules-Generator:
+
+`python rulesGenerator.py`
+
+* This is an interactive tool, select the options given in the menu for using the rules generator.
+* While creating new mapping rules or mapper functions, make sure to follow the required format as suggested by the tool.
+
+Upon successful addition/modification, it will update the `settings.json` and `custom_mapper.json` so that the new user defined rules/functions can run with extractor.
+
+## Default Mapped Domains:
+
+* English (`en`):
+    * **Person**: `Writer`, `Actor`, `MusicalArtist`, `Athelete`, `Polititcian`, `Manager`, `Coach`, `Celebrity` etc.
+    * **EducationalInstitution**: `University`, `School`, `College`, `Library`
+    * **PeriodicalLiterature**: `Magazines`, `Newspapers`, `AcademicJournals`
+    * **Group**: `Band`
+
+* Other (`it`, `de`, `es`):
+    * `Writer`, `Actor`, `MusicalArtist`
+
+* More Domains can be added using the `rulesGenerator.py` tool.
 
 ### Requirements
 * [Python 2.7](https://www.python.org/download/releases/2.7/) 

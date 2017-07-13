@@ -114,10 +114,23 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 * Completed functionalities of `rulesGenerator.py`.
 * *Next week, I'll code up a general mapper function in `mapper.py` that can use the `settings.json` and `custom_mappers.json` files to create a totally user defined list-extractor module!*
 
+##### Week 6 (10th Jun - 15th Jul):
+* **[10-11 Jul]**: Started working on `map_user_defined_mappings()`, which would emulate the mapper functions using the properties present in `custom_mappers.json`, which was generated using `rulesGenerator.py`.
+* **[12-13 Jul]**: Integrating all the rules and methods written so far with the main list-extactor tool.
+* Running unit tests with the user generated rules and mappers.
+* **[Testing Single Resources]**: Tested existing `MusicalArtist` and `Writer` domains with user defined `CUSTOM_MUSICAL_ARTIST` and `CUSTOM_WRITER` classes, which use the `map_user_defined_mappings()` to extract triples. These classes use user defined `CUSTOM_ARTIST_MAPPER` and `CUSTOM_BIBLIOGRAPHY_MAPPER` settings defined in `custom_mappers.json`.
+    * `python listExtractor.py s Taylor_Swift en -c CUSTOM_MUSICAL_ARTIST`
+    * `python listExtractor.py s William_Gibson en -c CUSTOM_WRITER`.
+* **[Testing New Domains]**: Added mapping rules for `MusicGenre` domain using `rulesGenerator.py`, and used `MUSIC_GENRE_MAPPER` as one of the mapper functions for the domain.
+    * `python listExtractor.py a MusicGenre en`
+* *Next week, I'll start working on using JSONpedia as a library instead of using the JSONpedia Live web-service.*
+
+
 ### Notes on Issues/Improvements required:
 * Honor/Awards too unstructured to be generalised. Improvement needed to increase efficiency/correctness of these triples.
 * Honorary degrees; differentiate them? 
 * `Athelete` achievements are much different from other classes of `Person`; might require a seperate mapping function?
+* `dbr:property` for mappings need to be improved to match existing DBpedia ontology.
 
 ## Changes Summary:
 
