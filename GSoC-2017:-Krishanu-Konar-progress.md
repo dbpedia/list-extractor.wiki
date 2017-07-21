@@ -125,6 +125,16 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
     * `python listExtractor.py a MusicGenre en`
 * *Next week, I'll start working on using JSONpedia as a library instead of using the JSONpedia Live web-service.*
 
+##### Week 7 (17th Jun - 22th Jul):
+* **[17 Jul]**: Started working on JSONpedia integration.
+* Writing a Java program that takes commandline input of resource, filters and extractors, that the JSONpedia library requires.
+* **[18 Jul]**: Took a day off for personal reasons.
+* **[19-20 Jul]**: Completed writing the wrapper function for Jsonpedia library.
+* The wrapper would take language, resource name, processors and filters as commandline input and make the related Jsonpedia calls. The results would be printed on stdout.
+* The main idea would to to pipe the output of this wrapper to our list-extractor and use the `json.loads()` command to turn it into a valid python dictionary that can be processed by the list extractor.
+* **[20-21 Jul]**: Started writing python modules for utilizing the wrapper. 
+* Need to re-write `WikiParser.json_convert()` and `WikiParser.find_page_redirects()` to use the wrapper.
+* Will complete the crude implementation soon.
 
 ### Notes on Issues/Improvements required:
 * Honor/Awards too unstructured to be generalised. Improvement needed to increase efficiency/correctness of these triples.
