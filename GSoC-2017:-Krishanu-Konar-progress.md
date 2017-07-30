@@ -114,7 +114,7 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 * Completed functionalities of `rulesGenerator.py`.
 * *Next week, I'll code up a general mapper function in `mapper.py` that can use the `settings.json` and `custom_mappers.json` files to create a totally user defined list-extractor module!*
 
-##### Week 6 (10th Jun - 15th Jul):
+##### Week 6 (10th - 15th Jul):
 * **[10-11 Jul]**: Started working on `map_user_defined_mappings()`, which would emulate the mapper functions using the properties present in `custom_mappers.json`, which was generated using `rulesGenerator.py`.
 * **[12-13 Jul]**: Integrating all the rules and methods written so far with the main list-extactor tool.
 * Running unit tests with the user generated rules and mappers.
@@ -136,6 +136,29 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 * Need to re-write `WikiParser.json_convert()` and `WikiParser.find_page_redirects()` to use the wrapper.
 * Will complete the crude implementation soon.
 
+##### Week 8 (Eval week) (24 - 29th Jul):
+* Completed the implementation of `WikiParser.json_convert()` and `WikiParser.find_page_redirects()` using jsonpedia wrapper.
+* A problem was encountered while testing the modules; the wrapper function (or jsonpedia library) wasn't working properly.
+* The output of the JSONpedia Live service and the JSONpedia library had a minor difference, which is as explained below:
+
+    {
+    	"filter": "object_filter(@type=section,)>null",
+    	"result": [{ ......
+              .......
+    }
+
+should be the expected output after applying the required filters. Instead the following output was observed:
+
+
+    {
+    	"filter": object_filter(@type=section,)>null,
+    	"result": [{ ......
+              .......
+    }
+
+* The missing quotes in the first line break the json syntax and hence, break the current code.
+* I contacted Michele, the creator of JSONpedia for support on this issue and we'll look at the problem in the weekend.
+
 ### Notes on Issues/Improvements required:
 * Honor/Awards too unstructured to be generalised. Improvement needed to increase efficiency/correctness of these triples.
 * Honorary degrees; differentiate them? 
@@ -146,14 +169,16 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 
 * Improved Extraction; Changed `select_mapping()` to support handling multiple sections.
 * Evaluation method added.
-* Domains now include:
+* Pred-defined domains now include:
     * **Person**: `Writer`, `Actor`, `MusicalArtist`, `Athelete`, `Polititcian`, `Manager`, `Coach`, `Celebrity` etc.
     * **EducationalInstitution**: `University`, `School`, `College`, `Library`
     * **PeriodicalLiterature**: `Magazines`, `Newspapers`, `AcademicJournals`
-    * **Group**: `Band`
-
-
-* German, Spanish support added.
+    * **Group**
+    * **Organisation**
+* Year mapper added; add years (if present) in any lists.
+* Rules Generator added; can add user defined mapping rules for differnt domains.
+* User defined mapper functions added; can add customised mapper functions.
+* German, Spanish support added (for selected domains).
 
 ## Mentors:
 * Marco Fossati
