@@ -141,13 +141,16 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 * A problem was encountered while testing the modules; the wrapper function (or jsonpedia library) wasn't working properly.
 * The output of the JSONpedia Live service and the JSONpedia library had a minor difference, which is as explained below:
 
+The expected output after applying the required filters:
+
     {
-    	"filter": "object_filter(@type=section,)>null",
+    	"filter": object_filter(@type=section,)>null,
     	"result": [{ ......
               .......
     }
 
-should be the expected output after applying the required filters. Instead the following output was observed:
+
+Instead the following output was observed:
 
 
     {
