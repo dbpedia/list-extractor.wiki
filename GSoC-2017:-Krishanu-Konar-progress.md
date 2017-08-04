@@ -162,6 +162,15 @@ Instead the following output was observed:
 * The missing quotes in the first line break the json syntax and hence, break the current code.
 * I contacted Michele, the creator of JSONpedia for support on this issue and we'll look at the problem in the weekend.
 
+#### Week 9 (31 Jul - 5 Aug):
+* Looked in the JSONpedia issue and found a bug present in JSONpedia filters.
+* Wrote a fix to the existing filter problem, and sent a pull request with the fix to JSONpedia for same.
+* Ran the list-extractor with the wrapper, and completed preliminary tests successfully.
+* Made a small improvement in the Time-period extractor; added an extra optional dictionary in the parameter so that use can pass the correct ontology in special cases (like `releaseYear` instead of `activeYear` in case of Movie or Musical Albums.
+* Created and finalized ontology classes/properties that would be used in the extractor to extract triples(pending approval).
+* Started extracting dataset for `musiccalArtist`.
+* Started documentation.
+
 ### Notes on Issues/Improvements required:
 * Honor/Awards too unstructured to be generalised. Improvement needed to increase efficiency/correctness of these triples.
 * Honorary degrees; differentiate them? 
