@@ -168,14 +168,25 @@ Instead the following output was observed:
 * Ran the list-extractor with the wrapper, and completed preliminary tests successfully.
 * Made a small improvement in the Time-period extractor; added an extra optional dictionary in the parameter so that use can pass the correct ontology in special cases (like `releaseYear` instead of `activeYear` in case of Movie or Musical Albums.
 * Created and finalized ontology classes/properties that would be used in the extractor to extract triples(pending approval).
-* Started extracting dataset for `musiccalArtist`.
+* Started extracting dataset for `musicalArtist`.
 * Started documentation.
 
+#### Week 10 (7 - 11 Aug):
+* Completed internal documentation for the whole project.
+* Fixed minor bugs present in the code.
+
+#### Week 11 (14 - 19 Aug):
+* Started creating Sphinx documentation for the list extractor.
+* Modified internal documentation for using it with Sphinx.
+* Created sample datasets for results and finalized the project.
+
 ### Notes on Issues/Improvements required:
-* Honor/Awards too unstructured to be generalised. Improvement needed to increase efficiency/correctness of these triples.
-* Honorary degrees; differentiate them? 
+* Honor/Awards too unstructured to be generalised. Improvement needed to increase efficiency/correctness of these triples. [solved]
+* Honorary degrees; differentiate them? [Yes, differentiated]
+* Writing new mapping rules in `mapping_rules.py` breaks the structure; create a seperate file for same? [new `setting.json` created]
+* Time-periods are present in a lot of elements; write a better `year_mapper()`? [new `year_mapper()` created]
 * `Athelete` achievements are much different from other classes of `Person`; might require a seperate mapping function?
-* `dbr:property` for mappings need to be improved to match existing DBpedia ontology.
+* `dbr:property` for mappings need to be added/improved to match existing DBpedia ontology.
 
 ## Changes Summary:
 
@@ -188,13 +199,55 @@ Instead the following output was observed:
     * **Group**
     * **Organisation**
 * Year mapper added; add years (if present) in any lists.
-* Rules Generator added; can add user defined mapping rules for differnt domains.
+* A new tool **Rules Generator** added; can now add user defined mapping rules for differnt domains.
 * User defined mapper functions added; can add customised mapper functions.
 * German, Spanish support added (for selected domains).
+* New sample datasets generated.
+
+## Results:
+
+Following are the some sample results from using the extractor on different domains. A more detailed evaluation statistics are present in `evaluation.csv`.
+ 
+| Topic & Language | # Resources | # Statements | Evaluation Accuracy| 
+| ------------- | ------------- | ------------- | ------------- |
+| Actors (2016) | 6,621 | 110,797 | 77% |
+| Actors (2017) | 6,606 | 134,013 | 79.08% |
+| Musical Artist | 52,759 | 1,340,800 | 75.77% |
+| Band | 34,505 | 867,984 | 84.57% |
+| University | 20,343 | 250,167 | 49.29% |
+| Newspapers | 6,861 | 17,546 | 52.37% |
+
+For a comparative analysis, we take a look at the `Actors` dataset, results for which are available from previous year. The accuracy of the extractor has **improved** _(accuracy is defined as the ratio of list elements that succesfully contributed to a triple generation to the total number of list-elements present)_. We also see, despite there being less resources than the previous year, the list extractor was able to generate about **22k more triples** from the same domain. 
+This can be due to many factors. On of them could be people adding new list entries in the wikipedia resources, causing the number to increase. This, of course, cannot be influenced by us and hence could have lead to an increase in that number. From a programmer's perspective, the major addition in this year's project was the new `year_mapper()`, which helped in extracting time periods from the list elements, as well as changing the `select_mapping()` method, which previously _allowed only one mapper function per domain_. The newer version of `select_mapper()` allows selecting several mapping functions to be used with a single domain, allowing more sections to be considered for extraction and consequently, creating more triples from the existing list elements.
+ 
+These are the crude results and would definitely improve, for the following reason. The dataset generation using this tool requires a _"continuous uninterrupted internet connection"_ to work properly. During the creation of final few datasets, I faced many problems related to the internet connection _(which were beyond my control)_, and hence many resources were not processed and hence skipped. Generating these datasets again with a stable internet connection might improve the performance by ~5-10%. Also, the accuracy is quite low in case of the latter domains, particularly because most of the resources within these domains are very unstructured and hence are very difficult to extract. The accuracy can be improved by improving the domain knowledge, going through several wikipedia pages of the domain and understanding the underlying structure, hence improving the mapping rules.
+
+## Goals and Challenges
+
+There were **3 main goals** as proposed in my GSoC proposal:
+
+1. Creation of new datasets.
+2. Making the extractor more scalable, so that users can easily add their own rules and extract triples from different domains.
+3. Removing the _JSONpedia Live Service_ bottleneck by integrating the existing _JSONpedia library_ with the list-extractor.
+
+All the three goals were achieved by the project _(at least to some extent)_.
+
+New datsets _(sample)_ were created for domains like `MusicalArtist`, `Actor`, `Band`, `University`, `Magazine`, `Newspaper` etc. All the sample datasets combined, that were created with the list-extractor, were created after processing about **1.3 million list elements**, generating about **2.8 million triples**. 
+
+The extractor was also made more scalable, by adding several more common mapper functions that can be used, while also making the selection of the mapper functions more flexible for every domain, by shifting the `MAPPING` dict to `settings.json` and allowing multiple mapper functions for a single domain. But, a bigger impact on the scalability came from the creation of `rulesGenerator`, which would now _allow the users to create their own mapping rules and mapper functions from a interactive console program, without having to write code for the same!_ A sample domain `MusicGenre` was tested for the working of rulesGenerator, and the results/datasets are also present. Although the domain did not have much information that could be extracted, this still showed the ability of the rulesGenerator, a tool that can be used by people who are not programmers or don't have much knowledge about the inner working of the extractor, to generate triples and produce decent results.
+
+The third goal was also achieved in the project. The dependency on _JSONpedia Live Service_ was removed and _JSONpedia Library_ is now being used for obtaining the JSON representation of the resource. This was achieved by writing a wrapper function (`jsonpedia-wrapper.jar`) on the actual JSONpedia library, so that it could be manipulated easily by the list-extractor. The _JSONpedia wrapper_ is a command-line program that'll take some commandline parameters and output the retrieved JSON. The wrapper can be individually run using the following command:
+
+`java -jar jsonpedia_wrapper.jar -l [language] -r [resource_name] -p [processors] -f [filters]`
+
+So, the list-extractor simply forks another process that runs the JSONpedia wrapper with the parameters provided by the list-extractor, and the output is piped back to the list-extractor's `stdin`, which is then converted to JSON using the `json.loads()` method, hence completely emulating the previous behavior and eliminating the bottleneck. Hence, all the mentioned goals were achieved.
+
+The main challenge remained the same from the last year, which was the *extreme variability* of lists. Unfortunately any real standard, structure or consistency does not exist in the resources and there are multiple formats used along with different meanings depending on the user who edited the page. Also, the strong dependability on the topic as well as the use of unrestricted natural language makes it impossibile to find a precise general rule to extract semantic information without knowing in advance the kind of list and the resource type. Hence the knowledge of the domain is also extremely important to write a good set of mapping rules and mapper functions, which would require the user to go through hundreds of Wikipedia pages of the same domain to find out the finer structure and relationships in the domain, which is very time consuming and exhausting. Apart from the heterogeneity, unfortunately there are several Wikipedia pages with bad/wrong formatting, which is obviously reflected in the impurity of extracted data. These are the main challenges that are present in the tool in general. Ironically, the feature that makes wikipedia great is also the root cause of our biggest challenges _(i.e. openly accessed and modifiable by any/everyone)_, which reminds me of a popular phrase from the Holy Bible : _"Lord giveth, and the lord taketh away."_
 
 ## Mentors:
 * Marco Fossati
 * Emanuele Storti
+
 
 
 

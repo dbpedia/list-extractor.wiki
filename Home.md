@@ -11,6 +11,7 @@ Wikipedia, being the world’s largest encyclopedia, has humongous amount of inf
 
 *Have Questions? Post your queries on the **DBpedia support page [here](https://dbpedia.atlassian.net/wiki/questions)**.*
 
+For a detailed explaination about List-Extractor, refer to the documentation in the `docs` folder.
 
 ## Architecture
 
@@ -40,18 +41,19 @@ Alternatively, you can use only `listExtractor.py` and extract with existing def
 
 * `source`: a string representing a class of resources from DBpedia ontology (find supported domains below), or a single Wikipedia page of an actor/writer.
 
-* `language`: `en`, `it`, `de`, `es` (for now, available only for selected domains)
+* `language`: `en`, `it`, `de` etc. (for now, available only some languages, for selected domains)
 
     * a two-letter prefix corresponding to the desired language of Wikipedia pages and SPARQL endpoint to be queried.
 
-* `-c --classname`: a string representing classnames you want to associate your resource with. Applicable only for `collect_mode="s"`. 
+* `-c --classname`: a string representing classnames you want to associate your resource with. Applicable only for `collect_mode="s"`.
+ 
 ## Examples: 
 
 * `python listExtractor.py a Writer it` 
 * `python listExtractor.py s William_Gibson en` : Uses the default inbuilt mapper-functions
 * `python listExtractor.py s William_Gibson en -c CUSTOM_WRITER` : Uses the `CUSTOM_WRITER` mapping only to extract list elements.
 
-If successful, a .ttl file containing RDF statements about the specified source is created inside a subdirectory called `extracted`.
+If successful, a `.ttl` file containing RDF statements about the specified source is created inside a subdirectory called `extracted`.
 
 ### Rules-Generator:
 
@@ -59,8 +61,7 @@ If successful, a .ttl file containing RDF statements about the specified source 
 
 * This is an interactive tool, select the options given in the menu for using the rules generator.
 * While creating new mapping rules or mapper functions, make sure to follow the required format as suggested by the tool.
-
-Upon successful addition/modification, it will update the `settings.json` and `custom_mapper.json` so that the new user defined rules/functions can run with extractor.
+* Upon successful addition/modification, it will update the `settings.json` and `custom_mapper.json` so that the new user defined rules functions can run with extractor.
 
 ## Default Mapped Domains:
 
