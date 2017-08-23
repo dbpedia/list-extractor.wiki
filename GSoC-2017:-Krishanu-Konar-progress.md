@@ -201,7 +201,8 @@ Instead the following output was observed:
 * Year mapper added; add years (if present) in any lists.
 * A new tool **Rules Generator** added; can now add user defined mapping rules for differnt domains.
 * User defined mapper functions added; can add customised mapper functions.
-* German, Spanish support added (for selected domains).
+* JSONpedia Live web-service dependency removed; added library support.
+* Fixed a minor bug in the JSONpedia Library itself; submitted a pull request for the same.
 * New sample datasets generated.
 
 ## Results:
