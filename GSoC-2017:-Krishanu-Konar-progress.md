@@ -9,6 +9,8 @@ This project aims to augment upon the already existing list-extractor project, w
 
 *Have Questions? Post your queries on the **DBpedia support page [here](https://dbpedia.atlassian.net/wiki/questions)**.*
 
+For a detailed explaination about List-Extractor, refer to the documentation in the `docs` folder. The sample generated datasets can be found **[here](https://drive.google.com/open?id=0BzDWYUiB6LUTYzdFU19BX2lUMjA).**
+
 ## Architecture
 
 [[images/List_Extractor_Architecture.jpg]]

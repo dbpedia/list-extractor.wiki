@@ -11,7 +11,7 @@ Wikipedia, being the world’s largest encyclopedia, has humongous amount of inf
 
 *Have Questions? Post your queries on the **DBpedia support page [here](https://dbpedia.atlassian.net/wiki/questions)**.*
 
-For a detailed explaination about List-Extractor, refer to the documentation in the `docs` folder.
+For a detailed explaination about List-Extractor, refer to the documentation in the `docs` folder. The sample generated datasets can be found **[here](https://drive.google.com/open?id=0BzDWYUiB6LUTYzdFU19BX2lUMjA).**
 
 ## Architecture
 
@@ -54,6 +54,8 @@ Alternatively, you can use only `listExtractor.py` and extract with existing def
 * `python listExtractor.py s William_Gibson en -c CUSTOM_WRITER` : Uses the `CUSTOM_WRITER` mapping only to extract list elements.
 
 If successful, a `.ttl` file containing RDF statements about the specified source is created inside a subdirectory called `extracted`.
+
+**NOTE:** While extracting triples from multiple resources in a domain (`collect_mode = a`), using `Ctrl + C` will skip the current resource and move on to the next resource. To quit the extractor, use `Ctrl + \`.
 
 ### Rules-Generator:
 
