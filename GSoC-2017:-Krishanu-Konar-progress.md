@@ -248,6 +248,10 @@ So, the list-extractor simply forks another process that runs the JSONpedia wrap
 
 The main challenge remained the same from the last year, which was the *extreme variability* of lists. Unfortunately any real standard, structure or consistency does not exist in the resources and there are multiple formats used along with different meanings depending on the user who edited the page. Also, the strong dependability on the topic as well as the use of unrestricted natural language makes it impossibile to find a precise general rule to extract semantic information without knowing in advance the kind of list and the resource type. Hence the knowledge of the domain is also extremely important to write a good set of mapping rules and mapper functions, which would require the user to go through hundreds of Wikipedia pages of the same domain to find out the finer structure and relationships in the domain, which is very time consuming and exhausting. Apart from the heterogeneity, unfortunately there are several Wikipedia pages with bad/wrong formatting, which is obviously reflected in the impurity of extracted data. These are the main challenges that are present in the tool in general. Ironically, the feature that makes wikipedia great is also the root cause of our biggest challenges _(i.e. openly accessed and modifiable by any/everyone)_, which reminds me of a popular phrase from the Holy Bible : _**"Lord giveth, and the lord taketh away."**_
 
+## Future Work
+
+The scalabilty and JSONpedia web-dependence was taken care of tools were created/upgraded to help with the same. For future work, we can add support for more languages in the existing as well as the new domains by exploring the domain by going through wikipedia resources in different languages and the creating the mapping rules/functions and hence, allow more triples to be created from various domains and add them to the dataset.
+
 ## Mentors:
 * Marco Fossati
 * Emanuele Storti
