@@ -1,15 +1,21 @@
 # Welcome to the List-Extractor wiki!
 
 ## Abstract:
-Wikipedia, being the world’s largest encyclopedia, has humongous amount of information present in form of text. While key facts and figures are encapsulated in the resource’s infobox, and some detailed statistics are present in the form of tables, but there’s also a lot of data present in form of lists which are quite unstructured and hence its difficult to form into a semantic relationship. The project focuses on the extraction of relevant but hidden data which lies inside lists in Wikipedia pages. The main objective of the project would be to create a tool that can extract information from wikipedia lists and form appropriate RDF triplets that can be inserted in the DBpedia dataset.
+*Wikipedia, being the world’s largest encyclopedia, has humongous amount of information present in form of text. While key facts and figures are encapsulated in the resource’s infobox, and some detailed statistics are present in the form of tables, but there’s also a lot of data present in form of lists which are quite unstructured and hence its difficult to form into a semantic relationship. The project focuses on the extraction of relevant but hidden data which lies inside lists in Wikipedia pages. The main objective of the project would be to create a tool that can extract information from wikipedia lists and form appropriate RDF triplets that can be inserted in the DBpedia dataset.*
 
-*The inception of this project was in Google Summer of Code 2016, and the it's detailed progress report can be found **[here](https://github.com/dbpedia/extraction-framework/wiki/GSoC_2016_Progress_Federica).** The final work of GSoC 2016 can be found **[here](https://github.com/dbpedia/list-extractor/tree/55abff51634324bb657f531fe2e3bb699dfada74).***
+#### *The inception of this project was in Google Summer of Code 2016, and the it's detailed progress report can be found **[here](https://github.com/dbpedia/extraction-framework/wiki/GSoC_2016_Progress_Federica).***
 
-*The detailed progress report of my work and contributions (GSoC 2017), goals and results can be found **[here](https://github.com/dbpedia/list-extractor/wiki/GSoC-2017:-Krishanu-Konar-progress).***
+#### ***The final work of GSoC'16 can be found **[here](https://github.com/dbpedia/list-extractor/tree/55abff51634324bb657f531fe2e3bb699dfada74).*****
 
-*Have Questions? Post your queries on the **DBpedia support page [here](https://dbpedia.atlassian.net/wiki/questions)**.*
+#### *The detailed progress report of my work and contributions (GSoC'17), goals and results can be found **[here](https://github.com/dbpedia/list-extractor/wiki/GSoC-2017:-Krishanu-Konar-progress).***
 
-For a detailed explaination about List-Extractor, refer to the documentation in the `docs` folder. The sample generated datasets can be found **[here](https://drive.google.com/open?id=0BzDWYUiB6LUTYzdFU19BX2lUMjA).*
+#### *GSoC'17 Final results and challenges available [here](https://github.com/dbpedia/list-extractor/wiki/GSoC-2017:-Krishanu-Konar-progress#results).*
+
+#### *The final work of GSoC'17 can be found [here](https://github.com/dbpedia/list-extractor/tree/39c3ebf0455e958f6631402ccd936b1ae50eac3d).*
+
+#### *For a detailed explaination about List-Extractor, refer to the documentation in the `docs` folder. The sample generated datasets can be found [here](https://drive.google.com/open?id=0BzDWYUiB6LUTYzdFU19BX2lUMjA).*
+
+#### *Have Questions? Post your queries on the **DBpedia support page [here](https://dbpedia.atlassian.net/wiki/questions)**.*
 
 ## Architecture
 
