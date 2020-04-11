@@ -146,7 +146,7 @@ Analysed the usage of JSONpedia Live service in the existing code in order to us
 The expected output after applying the required filters:
 
     {
-    	"filter": object_filter(@type=section,)>null,
+    	"filter": "object_filter(@type=section,)>null",
     	"result": [{ ......
               .......
     }
